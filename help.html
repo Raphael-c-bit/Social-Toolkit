@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Social Media Content Toolkit - Help Center" />
+  <title>Help Center - Social Media Content Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/help.css">
+</head>
+<body>
+  <!-- Notification System -->
+  <div class="notification" id="notification"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="dashboard.html" aria-label="Content Toolkit Home">
+        <span class="logo" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 12c0-4.418 3.582-8 8-8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 12c0 4.418-3.582 8-8 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 12a4 4 0 0 1 8 0" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Content Toolkit</span>
+      </a>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      
+      <nav class="links" id="navLinks" aria-label="Main navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar" aria-hidden="true"></div>
+          <span id="userName">Sarah Johnson</span>
+        </div>
+        <a href="index.html" class="btn" id="logoutBtn">Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h3 style="margin-top: 0;">Dashboard</h3>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item"><a href="dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Overview</a></li>
+          <li class="sidebar-item"><a href="download.html" class="sidebar-link"><i class="bi bi-download"></i> Downloads</a></li>
+          <li class="sidebar-item"><a href="Media.html" class="sidebar-link"><i class="bi bi-image"></i> Media</a></li>
+          <li class="sidebar-item"><a href="analytics.html" class="sidebar-link"><i class="bi bi-bar-chart"></i> Analytics</a></li>
+          <li class="sidebar-item"><a href="settings.html" class="sidebar-link"><i class="bi bi-gear"></i> Settings</a></li>
+          <li class="sidebar-item"><a href="help.html" class="sidebar-link active"><i class="bi bi-question-circle"></i> Help</a></li>
+        </ul>
+        
+        <div style="margin-top: 30px;">
+          <h4>Your Storage</h4>
+          <div style="background: rgba(148,163,184,.1); height: 8px; border-radius: 4px; overflow: hidden; margin: 10px 0;">
+            <div style="background: linear-gradient(135deg, var(--primary), var(--primary-2)); height: 100%; width: 65%;"></div>
+          </div>
+          <p style="font-size: 14px; color: var(--muted); margin: 0;">4.2 GB of 10 GB used</p>
+        </div>
+      </aside>
+      
+      <div class="main-content">
+        <div class="welcome-banner">
+          <div>
+            <h2 style="margin: 0 0 8px;">Help Center</h2>
+            <p style="margin: 0; opacity: 0.9;">Find answers to common questions and get support</p>
+          </div>
+          <button class="btn" style="background: rgba(255,255,255,0.15); color: white;" id="contactSupportBtn">
+            <i class="bi bi-headset"></i> Contact Support
+          </button>
+        </div>
+        
+        <div class="help-section">
+          <div class="search-box">
+            <input type="text" placeholder="Search help articles..." id="helpSearch">
+            <button class="btn primary">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+          
+          <h2><i class="bi bi-journal"></i> FAQ Categories</h2>
+          <div class="faq-categories">
+            <div class="faq-category">
+              <div class="faq-category-icon">
+                <i class="bi bi-download"></i>
+              </div>
+              <h3>Downloading Content</h3>
+              <p>Learn how to download videos and media from various platforms</p>
+              <a href="#downloading">View Articles <i class="bi bi-arrow-right"></i></a>
+            </div>
+            
+            <div class="faq-category">
+              <div class="faq-category-icon">
+                <i class="bi bi-qr-code"></i>
+              </div>
+              <h3>QR Code Generator</h3>
+              <p>Create and customize QR codes for your marketing needs</p>
+              <a href="#qrcode">View Articles <i class="bi bi-arrow-right"></i></a>
+            </div>
+            
+            <div class="faq-category">
+              <div class="faq-category-icon">
+                <i class="bi bi-arrow-left-right"></i>
+              </div>
+              <h3>File Conversion</h3>
+              <p>Convert between different file formats seamlessly</p>
+              <a href="#conversion">View Articles <i class="bi bi-arrow-right"></i></a>
+            </div>
+            
+            <div class="faq-category">
+              <div class="faq-category-icon">
+                <i class="bi bi-credit-card"></i>
+              </div>
+              <h3>Billing & Account</h3>
+              <p>Manage your subscription and account settings</p>
+              <a href="#billing">View Articles <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          
+          <h2 id="downloading"><i class="bi bi-download"></i> Downloading Content</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">
+                How do I download videos from YouTube?
+                <i class="bi bi-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>To download videos from YouTube:</p>
+                <ol>
+                  <li>Open the Video Downloader tool from your dashboard</li>
+                  <li>Paste the YouTube video URL in the input field</li>
+                  <li>Select your preferred video quality</li>
+                  <li>Click the "Download Video" button</li>
+                  <li>Your download will begin automatically</li>
+                </ol>
+                <p><strong>Note:</strong> Some videos may have download restrictions based on the uploader's settings.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                Why is my download taking so long?
+                <i class="bi bi-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Download speeds can vary based on several factors:</p>
+                <ul>
+                  <li><strong>Video quality:</strong> Higher quality videos (1080p, 4K) take longer to download</li>
+                  <li><strong>File size:</strong> Larger files naturally take more time</li>
+                  <li><strong>Your internet connection:</strong> Slower connections will result in longer download times</li>
+                  <li><strong>Server load:</strong> During peak times, our servers may process requests more slowly</li>
+                </ul>
+                <p>If your download seems unusually slow, try pausing other downloads or check your internet connection.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                Which platforms are supported for video downloading?
+                <i class="bi bi-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Our toolkit currently supports downloading from these platforms:</p>
+                <ul>
+                  <li>YouTube</li>
+                  <li>TikTok</li>
+                  <li>Instagram (public accounts only)</li>
+                  <li>Twitter/X</li>
+                  <li>Facebook (public videos only)</li>
+                  <li>Vimeo</li>
+                </ul>
+                <p>We're continuously working to add support for more platforms. Note that some platforms may change their APIs, which could temporarily affect downloading capability.</p>
+              </div>
+            </div>
+          </div>
+          
+          <h2 id="qrcode"><i class="bi bi-qr-code"></i> QR Code Generator</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">
+                How do I create a custom QR code?
+                <i class="bi bi-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Creating a custom QR code is easy:</p>
+                <ol>
+                  <li>Navigate to the QR Code Generator tool</li>
+                  <li>Enter the URL or text you want to encode</li>
+                  <li>Customize the design with colors and patterns</li>
+                  <li>Add a logo if desired</li>
+                  <li>Preview your QR code to ensure it scans correctly</li>
+                  <li>Download in your preferred format (PNG, SVG, or JPEG)</li>
+                </ol>
+              </div>
+            </div>
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                Can I track scans of my QR codes?
+                <i class="bi bi-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Yes! With our premium plans, you get access to QR code analytics:</p>
+                <ul>
+                  <li>Track how many times your QR code has been scanned</li>
+                  <li>See geographic locations of scans</li>
+                  <li>View scanning trends over time</li>
+                  <li>Identify the devices used to scan your codes</li>
+                </ul>
+                <p>To access these features, upgrade to our Pro or Business plan in your account settings.</p>
+              </div>
+            </div>
+          </div>
+          
+          <h2 id="conversion"><i class="bi bi-arrow-left-right"></i> File Conversion</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">
+                What file formats are supported for conversion?
+                <i class="bi bi-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>We support conversion between these formats:</p>
+                <p><strong>Images:</strong> JPG, PNG, GIF, WEBP, BMP, SVG, TIFF</p>
+                <p><strong>Documents:</strong> PDF, DOC, DOCX, TXT, RTF</p>
+                <p><strong>Video:</strong> MP4, MOV, AVI, WEBM, MKV (limited conversion)</p>
+                <p><strong>Audio:</strong> MP3, WAV, OGG, M4A</p>
+                <p>If you need to convert a format not listed here, please contact our support team.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                Is there a file size limit for conversions?
+                <i class="bi bi-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Yes, file size limits depend on your subscription plan:</p>
+                <ul>
+                  <li><strong>Free plan:</strong> 100MB maximum file size</li>
+                  <li><strong>Pro plan:</strong> 500MB maximum file size</li>
+                  <li><strong>Business plan:</strong> 2GB maximum file size</li>
+                </ul>
+                <p>If you need to convert larger files, consider upgrading your plan or contact us for enterprise solutions.</p>
+              </div>
+            </div>
+          </div>
+          
+          <h2 id="billing"><i class="bi bi-credit-card"></i> Billing & Account</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">
+                How do I cancel my subscription?
+                <i class="bi bi-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>To cancel your subscription:</p>
+                <ol>
+                  <li>Go to your Account Settings</li>
+                  <li>Click on the "Billing" tab</li>
+                  <li>Select "Cancel Subscription"</li>
+                  <li>Follow the prompts to confirm cancellation</li>
+                </ol>
+                <p>Your subscription will remain active until the end of your current billing period. After cancellation, you'll revert to our free plan with limited features.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                How can I upgrade or change my plan?
+                <i class="bi bi-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>To upgrade or change your subscription plan:</p>
+                <ol>
+                  <li>Navigate to your Account Settings</li>
+                  <li>Click on the "Billing" tab</li>
+                  <li>Select "Change Plan"</li>
+                  <li>Choose your desired plan and payment frequency</li>
+                  <li>Complete the checkout process</li>
+                </ol>
+                <p>If you're upgrading, new features will be available immediately. Downgrades will take effect at the start of your next billing cycle.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-section">
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="bi bi-chat-dots"></i>
+            </div>
+            <h3>Live Chat</h3>
+            <p>Get instant help from our support team</p>
+            <button class="btn primary">Start Chat</button>
+          </div>
+          
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="bi bi-envelope"></i>
+            </div>
+            <h3>Email Support</h3>
+            <p>Send us a message and we'll respond within 24 hours</p>
+            <button class="btn primary">Send Email</button>
+          </div>
+          
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="bi bi-journal"></i>
+            </div>
+            <h3>Knowledge Base</h3>
+            <p>Browse our comprehensive documentation</p>
+            <button class="btn primary">View Docs</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/help.js"></script>
+</body>
+</html>

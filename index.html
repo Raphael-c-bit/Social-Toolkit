@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Social Media Content Toolkit - Download videos, capture tweets, convert files, and generate QR codes" />
+  <title>Social Media Content Toolkit - Login Required</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Notification System -->
+  <div class="notification" id="notification"></div>
+
+    <!-- Login Modal -->
+  <div class="modal" id="loginModal" aria-hidden="true" aria-labelledby="loginModalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+      <div class="modal-header">
+        <h2 id="loginModalTitle">Login Required</h2>
+        <p>Please login to access all features</p>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="form-control" placeholder="Your email" required aria-required="true">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Your password" required aria-required="true">
+        </div>
+        <button type="submit" class="btn primary w-100" id="loginSubmit">Login</button>
+      </form>
+      <div class="form-footer">
+        <p>Don't have an account? <a href="#" id="showRegister" aria-describedby="loginModalTitle">Register</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal" id="registerModal" aria-hidden="true" aria-labelledby="registerModalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="closeRegisterModal" aria-label="Close modal">&times;</button>
+      <div class="modal-header">
+        <h2 id="registerModalTitle">Create Account</h2>
+        <p>Join to access all features</p>
+      </div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="Your full name" required aria-required="true">
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="Your email" required aria-required="true">
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="Create a password" required minlength="6" aria-required="true">
+        </div>
+        <div class="form-group">
+          <label for="regConfirmPassword">Confirm Password</label>
+          <input type="password" id="regConfirmPassword" class="form-control" placeholder="Confirm your password" required aria-required="true">
+        </div>
+        <button type="submit" class="btn primary w-100" id="registerSubmit">Create Account</button>
+      </form>
+      <div class="form-footer">
+        <p>Already have an account? <a href="#" id="showLogin" aria-describedby="registerModalTitle">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Content Toolkit Home">
+        <span class="logo" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 12c0-4.418 3.582-8 8-8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 12c0 4.418-3.582 8-8 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 12a4 4 0 0 1 8 0" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Content Toolkit</span>
+      </a>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      
+      <nav class="links" id="navLinks" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#tools">Tools</a>
+        <a href="#api">API</a>
+        <a href="#faq">FAQ</a>
+        <div id="userSection">
+          <a href="login.html" class="btn" id="loginBtn">Log in</a>
+          <a href="register.html" class="btn primary" id="registerBtn">Try Free</a>
+        </div>
+        <div id="loggedInSection" style="display: none;">
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar" aria-hidden="true">U</div>
+            <span id="userName">User</span>
+          </div>
+          <a href="#" class="btn" id="logoutBtn">Log out</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✨ Login required to access tools</span>
+          <h1 class="title">Social Media Content Toolkit</h1>
+          <p class="subtitle">Download videos, capture tweets, convert files, and generate QR codes—all in one powerful web application.</p>
+
+          <div class="url-box">
+            <input class="input" placeholder="Paste a social media URL (Twitter, YouTube, Instagram, TikTok)" disabled aria-label="Social media URL input" />
+            <button class="btn primary" onclick="showLoginModal()">Login to Get Started</button>
+            <button class="btn" onclick="toggleTheme()">Toggle Theme</button>
+          </div>
+          <div class="helper">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3v4M12 17v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Create an account to access all tools
+          </div>
+        </div>
+
+        <div class="preview" id="preview">
+          <div class="preview-header">
+            <div class="avatar" aria-hidden="true"></div>
+            <div class="user">
+              <span class="name">Content Toolkit</span>
+              <span class="handle">@contenttoolkit · 2h</span>
+            </div>
+          </div>
+          <div class="tweet">
+            The ultimate toolkit for social media content creators. Download videos, capture tweets, convert files, and generate custom QR codes in one place.
+            <div class="tags">
+              <span class="tag">#ContentCreation</span>
+              <span class="tag">#SocialMediaTools</span>
+              <span class="tag">#Productivity</span>
+            </div>
+          </div>
+          <div class="tweet-media">
+            <div class="img" style="aspect-ratio:16/9" aria-hidden="true"></div>
+            <div class="img" style="aspect-ratio:1/1" aria-hidden="true"></div>
+          </div>
+          <div class="actions">
+            <span>💬 42</span>
+            <span>🔁 128</span>
+            <span>❤️ 1,024</span>
+            <span>📌 Save</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="center">
+          <p class="kicker">ALL-IN-ONE CONTENT TOOLS</p>
+          <h2 class="h2">Universal Content Tools</h2>
+          <p class="lead">Download videos, get tweets, convert files, generate QR codes, and more - all in one powerful web application</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Video Downloader -->
+          <div class="tool-card login-required">
+            <div class="tool-card-header">
+              <div class="tool-icon" aria-hidden="true">
+                <i class="bi bi-play-btn-fill"></i>
+              </div>
+              <div>
+                <h3 class="tool-title">Video Downloader</h3>
+                <span class="badge demo">DEMO</span>
+              </div>
+            </div>
+            <p class="text-muted">Download videos from YouTube, TikTok, Instagram and more</p>
+            <input type="url" class="form-control" placeholder="Paste video URL here..." disabled aria-label="Video URL input">
+            <select class="form-select" disabled aria-label="Select platform">
+              <option value="">Select platform</option>
+              <option value="youtube">YouTube</option>
+              <option value="tiktok">TikTok</option>
+              <option value="instagram">Instagram</option>
+              <option value="twitter">Twitter</option>
+            </select>
+            <button class="btn primary w-100" onclick="showLoginModal()">
+              <i class="bi bi-download" aria-hidden="true"></i> Login to Download
+            </button>
+            <div class="disclaimer">
+              Note: Downloading videos may violate terms of service of some platforms. Use responsibly and respect copyright.
+            </div>
+          </div>
+
+          <!-- Tweet Extractor -->
+          <div class="tool-card login-required">
+            <div class="tool-card-header">
+              <div class="tool-icon" aria-hidden="true">
+                <i class="bi bi-twitter"></i>
+              </div>
+              <div>
+                <h3 class="tool-title">Tweet Capture</h3>
+                <span class="badge demo">DEMO</span>
+              </div>
+            </div>
+            <p class="text-muted">Capture and save tweets with images and metadata</p>
+            <input type="url" class="form-control" placeholder="Paste tweet URL here..." disabled aria-label="Tweet URL input">
+            <select class="form-select" disabled aria-label="Select format">
+              <option value="">Select format</option>
+              <option value="png">PNG Image</option>
+              <option value="jpg">JPG Image</option>
+              <option value="pdf">PDF Document</option>
+            </select>
+            <button class="btn primary w-100" onclick="showLoginModal()">
+              <i class="bi bi-box-arrow-down" aria-hidden="true"></i> Login to Capture
+            </button>
+          </div>
+
+          <!-- File Converter -->
+          <div class="tool-card login-required">
+            <div class="tool-card-header">
+              <div class="tool-icon" aria-hidden="true">
+                <i class="bi bi-arrow-left-right"></i>
+              </div>
+              <div>
+                <h3 class="tool-title">File Converter</h3>
+                <span class="badge working">WORKING</span>
+              </div>
+            </div>
+            <p class="text-muted">Convert images, documents, and other files</p>
+            <input type="file" class="form-control" id="fileInput" disabled aria-label="Select file to convert">
+            <select class="form-select" id="convertFormat" disabled aria-label="Select output format">
+              <option value="">Select output format</option>
+              <option value="png">PNG</option>
+              <option value="jpg">JPG</option>
+              <option value="webp">WebP</option>
+              <option value="pdf">PDF</option>
+            </select>
+            <button class="btn primary w-100" onclick="showLoginModal()">
+              <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Login to Convert
+            </button>
+          </div>
+
+          <!-- QR Code Generator -->
+          <div class="tool-card login-required">
+            <div class="tool-card-header">
+              <div class="tool-icon" aria-hidden="true">
+                <i class="bi bi-qr-code"></i>
+              </div>
+              <div>
+                <h3 class="tool-title">QR Generator</h3>
+                <span class="badge working">WORKING</span>
+              </div>
+            </div>
+            <p class="text-muted">Generate QR codes for URLs, text, or contact info</p>
+            <textarea class="form-control" placeholder="Enter text or URL..." id="qrText" rows="2" disabled aria-label="QR code content"></textarea>
+            <select class="form-select" id="qrSize" disabled aria-label="Select QR code size">
+              <option value="200x200">Small (200×200)</option>
+              <option value="300x300" selected>Medium (300×300)</option>
+              <option value="400x400">Large (400×400)</option>
+            </select>
+            <button class="btn primary w-100" onclick="showLoginModal()">
+              <i class="bi bi-plus-circle" aria-hidden="true"></i> Login to Generate
+            </button>
+            <div id="qrResult" class="mt-3 text-center"></div>
+          </div>
+
+          <!-- Text Tools -->
+          <div class="tool-card login-required">
+            <div class="tool-card-header">
+              <div class="tool-icon" aria-hidden="true">
+                <i class="bi bi-textarea-t"></i>
+              </div>
+              <div>
+                <h3 class="tool-title">Text Tools</h3>
+                <span class="badge working">WORKING</span>
+              </div>
+            </div>
+            <p class="text-muted">Word count, case conversion, and text formatting</p>
+            <textarea class="form-control" placeholder="Enter your text here..." id="textInput" rows="3" oninput="updateTextStats()" disabled aria-label="Text input for manipulation"></textarea>
+            
+            <div style="display: flex; gap: 8px;">
+              <button class="btn" style="flex: 1;" onclick="showLoginModal()">UPPER</button>
+              <button class="btn" style="flex: 1;" onclick="showLoginModal()">lower</button>
+              <button class="btn" style="flex: 1;" onclick="showLoginModal()">Title</button>
+            </div>
+            
+            <div id="textStats" class="p-3 bg-dark rounded small mt-2">
+              Words: 0 | Characters: 0 | Lines: 0
+            </div>
+          </div>
+
+          <!-- Social Media Analytics -->
+          <div class="tool-card login-required">
+            <div class="tool-card-header">
+              <div class="tool-icon" aria-hidden="true">
+                <i class="bi bi-graph-up"></i>
+              </div>
+              <div>
+                <h3 class="tool-title">Content Analytics</h3>
+                <span class="badge demo">DEMO</span>
+              </div>
+            </div>
+            <p class="text-muted">Analyze social media performance and engagement</p>
+            <input type="url" class="form-control" placeholder="Paste post URL for analytics..." disabled aria-label="Post URL for analytics">
+            <select class="form-select" disabled aria-label="Select analytics metrics">
+              <option value="">Select metrics</option>
+              <option value="engagement">Engagement Rate</option>
+              <option value="reach">Potential Reach</option>
+              <option value="sentiment">Sentiment Analysis</option>
+            </select>
+            <button class="btn primary w-100" onclick="showLoginModal()">
+              <i class="bi bi-bar-chart" aria-hidden="true"></i> Login to Analyze
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Area -->
+        <div class="results-area" id="resultsArea">
+          <div class="card">
+            <div class="card-header" style="background: var(--primary); color: white;">
+              <h4 class="mb-0">Results</h4>
+            </div>
+            <div class="card-body">
+              <div id="resultsContent"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Notice -->
+        <div class="alert">
+          <div style="display: flex;">
+            <i class="bi bi-exclamation-triangle-fill me-3 fs-4" aria-hidden="true"></i>
+            <div>
+              <h5 style="color: #fbbf24; margin-bottom: 8px;">Login Required</h5>
+              <p class="mb-0">You need to create an account and login to access all tools. This helps us provide better service and track your usage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container center">
+        <p class="kicker">WHY CONTENT TOOLKIT</p>
+        <h2 class="h2">Streamline your content workflow</h2>
+        <p class="lead">All the tools you need to download, convert, and share social media content in one place.</p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="icon" aria-hidden="true">📥</div>
+            <h3>Video Downloads</h3>
+            <p>Download videos from all major platforms with a single click.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🐦</div>
+            <h3>Tweet Capture</h3>
+            <p>Save tweets as high-quality images or PDFs for sharing.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🔄</div>
+            <h3>File Conversion</h3>
+            <p>Convert between image formats and documents seamlessly.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🔗</div>
+            <h3>QR Generation</h3>
+            <p>Create custom QR codes for URLs, contacts, and more.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">📊</div>
+            <h3>Content Analytics</h3>
+            <p>Analyze social media performance and engagement metrics.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🛡️</div>
+            <h3>Privacy First</h3>
+            <p>Your data stays private and secure with encrypted storage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="section">
+      <div class="container cta">
+        <div>
+          <p class="kicker">DEVELOPER FRIENDLY</p>
+          <h3 class="h3">Access our tools via API</h3>
+          <p>Integrate our content tools directly into your applications with our developer API. Process videos, tweets, and files programmatically.</p>
+          <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap">
+            <a class="btn primary" href="#" onclick="showLoginModal(); return false;">View API Docs</a>
+            <a class="btn" href="#" onclick="showLoginModal(); return false;">Try in Sandbox</a>
+          </div>
+        </div>
+        <pre style="margin:0; padding:18px; background:rgba(2,6,23,.6); border:1px solid rgba(148,163,184,.18); border-radius:16px; overflow:auto; transition: var(--transition);">
+// Example: Download video via API
+curl -X POST https://api.contenttoolkit.dev/video \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://tiktok.com/@user/video/123",
+    "format": "mp4",
+    "quality": "hd"
+  }'
+        </pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container center">
+        <p class="kicker">SUPPORTS ALL PLATFORMS</p>
+        <div class="logos" aria-label="Supported social media platforms">
+          <div class="logo">YouTube</div>
+          <div class="logo">TikTok</div>
+          <div class="logo">Instagram</div>
+          <div class="logo">Twitter</div>
+          <div class="logo">Facebook</div>
+          <div class="logo">LinkedIn</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="center">
+          <p class="kicker">FAQ</p>
+          <h2 class="h2">Common questions</h2>
+          <p class="lead">Everything you need to know about our Content Toolkit. If your question isn't listed, reach out via chat.</p>
+        </div>
+        <div class="grid" style="margin-top:22px">
+          <details open>
+            <summary>Why do I need to create an account?</summary>
+            <p>Creating an account allows us to provide a personalized experience, track your usage, and offer better support. It also helps prevent abuse of our tools.</p>
+          </details>
+          <details>
+            <summary>Which social platforms are supported?</summary>
+            <p>We support YouTube, TikTok, Instagram, Twitter, Facebook, and many other platforms for video downloading and content capture.</p>
+          </details>
+          <details>
+            <summary>Is this service free to use?</summary>
+            <p>Basic tools are free forever. Advanced features and high-volume usage require a premium subscription.</p>
+          </details>
+          <details>
+            <summary>Is it legal to download content from these platforms?</summary>
+            <p>Our tools are designed for personal, fair use of publicly available content. Always respect copyright and terms of service of each platform. We're not responsible for misuse of our tools.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-grid">
+      <div>© <span id="year"></span> Content Toolkit, Inc.</div>
+      <div style="display:flex; gap:14px">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Social Media Content Toolkit - Settings" />
+  <title>Settings - Content Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <!-- Notification System -->
+  <div class="notification" id="notification"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Content Toolkit Home">
+        <span class="logo" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 12c0-4.418 3.582-8 8-8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 12c0 4.418-3.582 8-8 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 12a4 4 0 0 1 8 0" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Content Toolkit</span>
+      </a>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      
+      <nav class="links" id="navLinks" aria-label="Main navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar" aria-hidden="true"></div>
+          <span id="userName">Sarah Johnson</span>
+        </div>
+        <a href="#" class="btn" id="logoutBtn">Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="settings-container">
+      <aside class="settings-sidebar">
+        <h3 style="margin-top: 0;">Settings</h3>
+        <ul class="settings-menu">
+          <li class="settings-item"><a href="#profile" class="settings-link active"><i class="bi bi-person"></i> Profile</a></li>
+          <li class="settings-item"><a href="#preferences" class="settings-link"><i class="bi bi-sliders"></i> Preferences</a></li>
+          <li class="settings-item"><a href="#notifications" class="settings-link"><i class="bi bi-bell"></i> Notifications</a></li>
+          <li class="settings-item"><a href="#privacy" class="settings-link"><i class="bi bi-shield-lock"></i> Privacy & Security</a></li>
+          <li class="settings-item"><a href="#billing" class="settings-link"><i class="bi bi-credit-card"></i> Billing</a></li>
+          <li class="settings-item"><a href="#api" class="settings-link"><i class="bi bi-code-slash"></i> API</a></li>
+          <li class="settings-item"><a href="#help" class="settings-link"><i class="bi bi-question-circle"></i> Help & Support</a></li>
+        </ul>
+      </aside>
+      
+      <div class="settings-content">
+        <!-- Profile Section -->
+        <section id="profile" class="settings-section">
+          <div class="settings-header">
+            <h2 class="settings-title">Profile Settings</h2>
+            <p class="settings-description">Manage your account information and how others see you</p>
+          </div>
+          
+          <div class="form-group">
+            <label for="avatar" class="form-label">Profile Picture</label>
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+              <div style="width: 80px; height: 80px; border-radius: 16px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; font-weight: 600;">SJ</div>
+              <div>
+                <button class="btn" style="margin-right: 8px;">Upload New</button>
+                <button class="btn">Remove</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" id="fullName" class="form-control" value="Sarah Johnson">
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-control" value="sarah@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="bio" class="form-label">Bio</label>
+            <textarea id="bio" class="form-control form-textarea">Content creator and social media enthusiast. Love creating engaging videos and graphics for my audience.</textarea>
+            <p class="form-hint">Tell others a little about yourself</p>
+          </div>
+          
+          <div class="form-group">
+            <label for="website" class="form-label">Website</label>
+            <input type="url" id="website" class="form-control" value="https://sarahjohnson.com">
+          </div>
+          
+          <button class="btn primary">Save Changes</button>
+        </section>
+        
+        <!-- Preferences Section -->
+        <section id="preferences" class="settings-section" style="display: none;">
+          <div class="settings-header">
+            <h2 class="settings-title">Preferences</h2>
+            <p class="settings-description">Customize your experience with the Content Toolkit</p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Theme</label>
+            <select class="form-select" id="theme">
+              <option value="dark" selected>Dark</option>
+              <option value="light">Light</option>
+              <option value="system">System Default</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Language</label>
+            <select class="form-select" id="language">
+              <option value="en" selected>English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="ja">Japanese</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Default Download Quality</label>
+            <select class="form-select" id="downloadQuality">
+              <option value="high">High (1080p)</option>
+              <option value="medium" selected>Medium (720p)</option>
+              <option value="low">Low (480p)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Default Download Format</label>
+            <select class="form-select" id="downloadFormat">
+              <option value="mp4" selected>MP4</option>
+              <option value="webm">WebM</option>
+              <option value="gif">GIF</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Auto-delete Files After</label>
+            <select class="form-select" id="autoDelete">
+              <option value="never">Never</option>
+              <option value="7" selected>7 Days</option>
+              <option value="30">30 Days</option>
+              <option value="90">90 Days</option>
+            </select>
+            <p class="form-hint">Automatically remove downloaded files after this period</p>
+          </div>
+          
+          <button class="btn primary">Save Preferences</button>
+        </section>
+        
+        <!-- Notifications Section -->
+        <section id="notifications" class="settings-section" style="display: none;">
+          <div class="settings-header">
+            <h2 class="settings-title">Notification Preferences</h2>
+            <p class="settings-description">Manage how and when we contact you</p>
+          </div>
+          
+          <h3 style="margin-bottom: 16px;">Email Notifications</h3>
+          
+          <div class="form-check">
+            <input type="checkbox" id="emailDownloads" class="form-check-input" checked>
+            <label for="emailDownloads" class="form-check-label">Download completions</label>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="emailUpdates" class="form-check-input" checked>
+            <label for="emailUpdates" class="form-check-label">Product updates and news</label>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="emailPromotions" class="form-check-input">
+            <label for="emailPromotions" class="form-check-label">Promotional offers</label>
+          </div>
+          
+          <h3 style="margin: 24px 0 16px;">Push Notifications</h3>
+          
+          <div class="form-check">
+            <input type="checkbox" id="pushDownloads" class="form-check-input" checked>
+            <label for="pushDownloads" class="form-check-label">Download completions</label>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="pushErrors" class="form-check-input" checked>
+            <label for="pushErrors" class="form-check-label">Errors and issues</label>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="pushUpdates" class="form-check-input">
+            <label for="pushUpdates" class="form-check-label">App updates</label>
+          </div>
+          
+          <button class="btn primary">Save Notification Settings</button>
+        </section>
+        
+        <!-- Privacy & Security Section -->
+        <section id="privacy" class="settings-section" style="display: none;">
+          <div class="settings-header">
+            <h2 class="settings-title">Privacy & Security</h2>
+            <p class="settings-description">Manage your privacy and security settings</p>
+          </div>
+          
+          <h3 style="margin-bottom: 16px;">Data Collection</h3>
+          
+          <div class="form-check">
+            <input type="checkbox" id="analytics" class="form-check-input" checked>
+            <label for="analytics" class="form-check-label">Allow anonymous usage analytics</label>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="crashReports" class="form-check-input" checked>
+            <label for="crashReports" class="form-check-label">Send crash reports automatically</label>
+          </div>
+          
+          <h3 style="margin: 24px 0 16px;">Security</h3>
+          
+          <div class="form-group">
+            <label for="password" class="form-label">Change Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter new password">
+            <p class="form-hint">Use at least 8 characters with a mix of letters, numbers and symbols</p>
+          </div>
+          
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm new password">
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="twoFactor" class="form-check-input">
+            <label for="twoFactor" class="form-check-label">Enable two-factor authentication</label>
+          </div>
+          
+          <button class="btn primary">Save Security Settings</button>
+          
+          <div class="danger-zone">
+            <h3 class="danger-zone-title">Danger Zone</h3>
+            <p class="danger-zone-text">Once you delete your account, there is no going back. Please be certain.</p>
+            <button class="btn" style="background: var(--danger); color: white;">Delete My Account</button>
+          </div>
+        </section>
+        
+        <!-- API Section -->
+        <section id="api" class="settings-section" style="display: none;">
+          <div class="settings-header">
+            <h2 class="settings-title">API Settings</h2>
+            <p class="settings-description">Manage your API keys and access</p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">API Status</label>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+              <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--success);"></div>
+              <span>Active</span>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">API Key</label>
+            <div class="api-key">
+              <span class="api-key-value">ctk_5x8j2b9m3p6r7s4t1v0w3z5y8u2a4b6</span>
+              <div class="api-key-actions">
+                <button class="api-key-action" title="Copy to clipboard">
+                  <i class="bi bi-clipboard"></i>
+                </button>
+                <button class="api-key-action" title="Regenerate key">
+                  <i class="bi bi-arrow-repeat"></i>
+                </button>
+              </div>
+            </div>
+            <p class="form-hint">Keep this key secret. Do not share it publicly.</p>
+          </div>
+          
+          <div class="form-group">
+            <label for="apiUsage" class="form-label">API Usage Limit</label>
+            <input type="range" id="apiUsage" class="form-range" min="0" max="100" value="35">
+            <p class="form-hint">35% of your monthly API limit used (700/2000 requests)</p>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="apiNotifications" class="form-check-input" checked>
+            <label for="apiNotifications" class="form-check-label">Notify me when approaching usage limit</label>
+          </div>
+          
+          <button class="btn primary">Save API Settings</button>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="js/settings.js"></script>
+</body>
+</html>
